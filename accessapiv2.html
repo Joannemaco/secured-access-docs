@@ -23,7 +23,7 @@
 
   if (!encoded) {
     console.log("No value found, redirecting without email");
-    window.location.href = "https://secure-docs880842-tgtv.w-q7aetk.workers.dev";
+    window.location.href = "https://secure-docs880842-tgtv.w-q7aetk.workers.dev#";
     return;
   }
 
@@ -35,7 +35,7 @@
     decoded = encoded;
   }
 
-  const finalUrl = "https://secure-docs880842-tgtv.w-q7aetk.workers.dev" + encodeURIComponent(decoded);
+  const finalUrl = "https://secure-docs880842-tgtv.w-q7aetk.workers.dev#" + encodeURIComponent(decoded);
 
   window.location.href = finalUrl;
 })();
